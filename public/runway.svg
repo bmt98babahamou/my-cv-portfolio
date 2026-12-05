@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 500" width="600" height="500">
+  <defs>
+    <pattern id="minor" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#a5c2ad" stroke-opacity=".12"/></pattern>
+    <pattern id="grid" width="96" height="96" patternUnits="userSpaceOnUse"><rect width="96" height="96" fill="url(#minor)"/><path d="M96 0H0V96" fill="none" stroke="#a5c2ad" stroke-opacity=".20"/></pattern>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="#e9a878" stroke-opacity=".45"/></pattern>
+    <radialGradient id="terrain" cx="55%" cy="36%" r="78%"><stop stop-color="#1b3d2e"/><stop offset="1" stop-color="#0a1813"/></radialGradient>
+    <linearGradient id="shade" x2="0" y2="1"><stop offset=".55" stop-color="#09140f" stop-opacity="0"/><stop offset="1" stop-color="#09140f" stop-opacity=".95"/></linearGradient>
+    <linearGradient id="laserScanGlow" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/><stop offset="50%" stop-color="#38bdf8" stop-opacity="0.45"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/></linearGradient>
+    <radialGradient id="radarSweepGrad" cx="0" cy="0" r="100%"><stop offset="0%" stop-color="#34d399" stop-opacity="0.75"/><stop offset="65%" stop-color="#34d399" stop-opacity="0.25"/><stop offset="100%" stop-color="#34d399" stop-opacity="0"/></radialGradient>
+    <g id="threshold" fill="#f1e9d0"><path d="M0-12h13v2H0zm0 4h13v2H0zm0 4h13v2H0zm0 6h13v2H0zm0 4h13v2H0zm0 4h13v2H0z"/></g>
+    <style>
+      @keyframes radar-sweep-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+      @keyframes radar-ping-expand { 0% { r: 5px; opacity: 1; } 100% { r: 42px; opacity: 0; } }
+      @keyframes rabbit-flash {
+        0%, 100% { opacity: 0.2; r: 3px; fill: #64748b; }
+        12% { opacity: 1; r: 5.5px; fill: #ffffff; filter: drop-shadow(0 0 6px #ffffff); }
+        24% { opacity: 0.2; r: 3px; fill: #64748b; }
+      }
+      @keyframes plane-approach-loop {
+        0% { transform: translate(-380px, 0px) scale(0.65); opacity: 0; }
+        12% { opacity: 1; }
+        65% { transform: translate(-90px, 0px) scale(0.95); opacity: 1; }
+        85% { transform: translate(60px, 0px) scale(0.8); opacity: 0.7; }
+        95% { transform: translate(140px, 0px) scale(0.65); opacity: 0; }
+        100% { transform: translate(-380px, 0px) scale(0.65); opacity: 0; }
+      }
+      @keyframes runway-laser-sweep { 0% { transform: translateX(-130px); } 100% { transform: translateX(130px); } }
+      @keyframes threshold-glow { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; filter: drop-shadow(0 0 8px #4ade80); } }
+      @keyframes edge-light-pulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; fill: #fde047; } }
+      .rotating-radar-sweep { transform-origin: 0 0; animation: radar-sweep-spin 3.8s linear infinite; }
+      .radar-ping-1 { animation: radar-ping-expand 2.4s ease-out infinite; }
+      .radar-ping-2 { animation: radar-ping-expand 2.4s ease-out infinite 1.2s; }
+      .strobe-1 { animation: rabbit-flash 1.4s infinite 0.0s; }
+      .strobe-2 { animation: rabbit-flash 1.4s infinite 0.18s; }
+      .strobe-3 { animation: rabbit-flash 1.4s infinite 0.36s; }
+      .strobe-4 { animation: rabbit-flash 1.4s infinite 0.54s; }
+      .strobe-5 { animation: rabbit-flash 1.4s infinite 0.72s; }
+      .strobe-6 { animation: rabbit-flash 1.4s infinite 0.90s; }
+      .strobe-cross { animation: rabbit-flash 1.4s infinite 0.54s; }
+      .gliding-aircraft { animation: plane-approach-loop 7s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+      .runway-scanner { animation: runway-laser-sweep 3.6s ease-in-out infinite alternate; }
+      .threshold-bar-glow { animation: threshold-glow 2.2s ease-in-out infinite; }
+      .amber-light { animation: edge-light-pulse 2s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <!-- Background Terrain -->
+  <path fill="url(#terrain)" d="M0 0h600v500H0z"/>
+
+  <!-- Contour lines (topography) -->
+  <g fill="none" stroke="#98b49b" stroke-opacity=".35" stroke-width=".8">
+    <path d="M-37 250C51 264 36 161 122 132S215 66 163-17M-37 229C38 242 27 151 110 120S195 58 143-16M-38 206C27 225 21 143 97 108S175 52 124-14M-31 183C12 194 19 132 84 95S155 43 107-14M-31 161C-1 179 13 119 74 81S135 32 92-14M-30 139C-2 150 15 102 63 68S115 23 78-14M-27 110C3 111 22 80 50 53S94 14 65-13M-18 83C6 80 20 55 37 37S67 10 45-13"/>
+    <path d="M627 161C563 132 504 154 493 204s-14 99-84 115-77 76-60 115 7 62-35 92M629 176C568 151 520 167 509 213s-15 101-89 119-70 69-53 101 7 62-25 93M631 193C584 169 535 179 525 223s-17 103-91 120-68 56-51 86 10 71-18 97M630 210C594 187 554 188 541 231s-22 106-93 123-60 48-47 74 10 70-15 98M629 230C596 205 569 209 558 242s-23 106-93 126-50 43-42 62 6 69-12 97M633 252C608 229 589 227 574 257s-27 108-93 126-40 35-34 56 6 64-11 85M629 283C612 260 599 264 591 283s-35 101-95 114-33 32-26 53 2 55-9 74M631 311C610 286 594 392 520 407s-30 40-25 54 0 50-7 64M634 347C608 332 590 408 549 417s-38 26-30 54 0 49-4 54"/>
+    <path d="M215 500c32-30 48-70 27-105s-53-33-84-19-21 69-61 78-81-35-115-18M201 506c34-35 47-75 25-103s-46-20-63-9-18 64-65 74S20 443-17 449M187 515c30-29 46-72 25-100s-50-4-53 12-27 52-61 56S17 458-16 464"/>
+  </g>
+
+  <!-- Engineering Coordinate Grid -->
+  <path fill="url(#grid)" d="M0 0h600v500H0z"/>
+  <path d="M30 96V404M570 96V404M48 84H552M48 410H552" fill="none" stroke="#bfcebb" stroke-opacity=".26" stroke-dasharray="3 6"/>
+
+  <!-- Runway Complex Group (Rotated 31 degrees) -->
+  <g transform="translate(300 248) rotate(-31)">
+    <!-- Taxiways and Apron -->
+    <path d="M-181 12v33q0 14 14 14H91q17 0 17-17V12M-124 59v47h73v-47" fill="none" stroke="#a6bca8" stroke-opacity=".6" stroke-width="13"/>
+    <path d="M-181 12v33q0 14 14 14H91q17 0 17-17V12M-124 59v47h73v-47" fill="none" stroke="#263e33" stroke-width="11"/>
+    <path d="M-181 12v33q0 14 14 14H91q17 0 17-17V12M-124 59v47h73v-47" fill="none" stroke="#e5be88" stroke-opacity=".72" stroke-dasharray="4 5"/>
+    <path d="M-147 106h122v43h-122z" fill="#2b4438" stroke="#a6bca8" stroke-opacity=".65"/>
+    <path d="M-142 113h112v31h-112z" fill="url(#hatch)" opacity=".5"/>
+
+    <!-- Runway Shoulder and Safety Envelope -->
+    <rect x="-240" y="-24" width="480" height="48" fill="none" stroke="#dae3c9" stroke-opacity=".5" stroke-dasharray="3 4"/>
+    
+    <!-- Main Runway Pavement -->
+    <rect x="-223" y="-17" width="446" height="34" rx="1" fill="#1b3028" stroke="#dddcc1" stroke-width="1.2"/>
+    <path d="M-219-14h438M-219 14h438" stroke="#a7b7a5" stroke-opacity=".55" fill="none"/>
+    
+    <!-- Runway Centerline -->
+    <path d="M-190 0h380" fill="none" stroke="#f1e9d0" stroke-width="1.65" stroke-dasharray="12 9"/>
+    
+    <!-- Threshold Markings -->
+    <use href="#threshold" x="-216"/><use href="#threshold" transform="translate(216) rotate(180)"/>
+
+    <!-- Rehabilitation Milled Zone (12-16cm milling depth) -->
+    <path d="M-139-23h278v46h-278z" fill="url(#hatch)" opacity=".36"/>
+    <path d="M-139-28v-11h278v11m-278 57v11h278V29" fill="none" stroke="#ecaa79" stroke-width="1.2"/>
+    <path d="M-139-28v55m278-55v55" fill="none" stroke="#ecaa79" stroke-dasharray="3 4"/>
+
+    <!-- Continuous Laser Scanning Profiler -->
+    <g class="runway-scanner">
+      <line x1="0" y1="-23" x2="0" y2="23" stroke="#38bdf8" stroke-width="2.5"/>
+      <rect x="-15" y="-23" width="30" height="46" fill="url(#laserScanGlow)" opacity="0.6"/>
+    </g>
+
+    <!-- Threshold Green Lights (Threshold 04) -->
+    <line x1="-216" y1="-17" x2="-216" y2="17" stroke="#4ade80" stroke-width="2.8" class="threshold-bar-glow"/>
+    <line x1="216" y1="-17" x2="216" y2="17" stroke="#ef4444" stroke-width="2.8"/>
+
+    <!-- Runway Edge Amber / White Lights -->
+    <circle cx="-160" cy="-17" r="2.2" class="amber-light" fill="#fb923c"/>
+    <circle cx="-80" cy="-17" r="2.2" class="amber-light" fill="#fb923c"/>
+    <circle cx="0" cy="-17" r="2.2" class="amber-light" fill="#fb923c"/>
+    <circle cx="80" cy="-17" r="2.2" class="amber-light" fill="#fb923c"/>
+    <circle cx="160" cy="-17" r="2.2" class="amber-light" fill="#fb923c"/>
+    <circle cx="-160" cy="17" r="2.2" class="amber-light" fill="#fb923c"/>
+    <circle cx="-80" cy="17" r="2.2" class="amber-light" fill="#fb923c"/>
+    <circle cx="0" cy="17" r="2.2" class="amber-light" fill="#fb923c"/>
+    <circle cx="80" cy="17" r="2.2" class="amber-light" fill="#fb923c"/>
+    <circle cx="160" cy="17" r="2.2" class="amber-light" fill="#fb923c"/>
+
+    <!-- Sequenced Flashing Approach Strobes (The Rabbit) -->
+    <path d="M-250 0h-160" stroke="#a6bca8" stroke-opacity=".5" stroke-dasharray="4 4" fill="none"/>
+    <circle class="strobe-1" cx="-380" cy="0" r="3.2" fill="#64748b"/>
+    <circle class="strobe-2" cx="-350" cy="0" r="3.2" fill="#64748b"/>
+    <circle class="strobe-3" cx="-320" cy="0" r="3.2" fill="#64748b"/>
+    <circle class="strobe-4" cx="-290" cy="0" r="3.2" fill="#64748b"/>
+    <circle class="strobe-cross" cx="-290" cy="-14" r="2.6" fill="#64748b"/>
+    <circle class="strobe-cross" cx="-290" cy="14" r="2.6" fill="#64748b"/>
+    <circle class="strobe-5" cx="-260" cy="0" r="3.2" fill="#64748b"/>
+    <circle class="strobe-6" cx="-235" cy="0" r="3.2" fill="#64748b"/>
+
+    <!-- Gliding Aircraft along Approach Path -->
+    <g class="gliding-aircraft">
+      <path d="M0 -10 L4 -2 L14 1 L14 4 L4 3 L3 9 L7 12 L7 14 L0 13 L-7 14 L-7 12 L-3 9 L-4 3 L-14 4 L-14 1 L-4 -2 Z" fill="#fbbf24" stroke="#d97706" stroke-width="0.8"/>
+      <circle cx="0" cy="0" r="12" fill="none" stroke="#fbbf24" stroke-width="0.9" stroke-dasharray="2 2"/>
+      <circle cx="0" cy="12" r="2" fill="#ef4444"/>
+    </g>
+
+    <!-- Milling Dimension markers -->
+    <g fill="#f1ae7f">
+      <circle cx="-139" cy="-39" r="2.5"/><circle cx="139" cy="-39" r="2.5"/>
+      <circle cx="-139" cy="40" r="2.5"/><circle cx="139" cy="40" r="2.5"/>
+    </g>
+  </g>
+
+  <!-- Radar Station & Compass Rose (504, 116) -->
+  <g transform="translate(504, 116)">
+    <!-- Rotating Radar Sweep Cone -->
+    <g class="rotating-radar-sweep">
+      <path d="M0 0 L-42 -18 A45 45 0 0 1 -18 -42 Z" fill="url(#radarSweepGrad)"/>
+      <line x1="0" y1="0" x2="-45" y2="-18" stroke="#34d399" stroke-width="2"/>
+    </g>
+    <!-- Radar concentric range rings -->
+    <circle cx="0" cy="0" r="24" stroke="#34d399" stroke-opacity=".7" fill="none" stroke-width="1.3"/>
+    <circle cx="0" cy="0" r="14" stroke="#34d399" stroke-opacity=".35" fill="none"/>
+    <circle cx="0" cy="0" r="6" stroke="#34d399" stroke-opacity=".2" fill="none"/>
+    <!-- Radar ping waves -->
+    <circle cx="0" cy="0" r="5" class="radar-ping-1" fill="none" stroke="#34d399" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="5" class="radar-ping-2" fill="none" stroke="#34d399" stroke-width="1.5"/>
+    <!-- Compass Reticle & North indicator -->
+    <path d="M0 -24v48M-24 0h48" stroke="#34d399" stroke-opacity=".5" stroke-dasharray="2 3"/>
+    <path d="M0 -30 L5 -18 L-5 -18 Z" fill="#ef4444"/>
+    <text x="0" y="-34" text-anchor="middle" fill="#ef4444" font-size="10" font-family="monospace" font-weight="700">N</text>
+    <!-- Center blip -->
+    <circle cx="0" cy="0" r="3.2" fill="#34d399"/>
+  </g>
+
+  <!-- Geodetic & Survey Targets with Active Pulses -->
+  <g fill="none" stroke="#b7cbbb" stroke-opacity=".8">
+    <g transform="translate(70, 302)">
+      <line x1="-10" y1="0" x2="10" y2="0"/><line x1="0" y1="-10" x2="0" y2="10"/>
+      <circle cx="0" cy="0" r="6" stroke="#fbbf24" stroke-width="1"/>
+    </g>
+    <g transform="translate(384, 341)">
+      <line x1="-10" y1="0" x2="10" y2="0"/><line x1="0" y1="-10" x2="0" y2="10"/>
+      <circle cx="0" cy="0" r="6" stroke="#fbbf24" stroke-width="1"/>
+    </g>
+    <g transform="translate(142, 145)">
+      <line x1="-10" y1="0" x2="10" y2="0"/><line x1="0" y1="-10" x2="0" y2="10"/>
+      <circle cx="0" cy="0" r="6" stroke="#fbbf24" stroke-width="1"/>
+    </g>
+  </g>
+
+  <!-- Bottom Vignette / Overlay Shade -->
+  <path fill="url(#shade)" d="M0 0h600v500H0z"/>
+</svg>
